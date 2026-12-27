@@ -2,6 +2,10 @@
 
 Folio is a local macOS app for converting PDFs to EPUB and editing existing EPUBs. It includes offline OCR, a rich-text editor, a searchable library, and automatic saving.
 
+[Download for Mac (Apple Silicon)](https://github.com/Teenjb/folio/releases/latest/download/Folio.dmg) · [Release notes and checksums](https://github.com/Teenjb/folio/releases/latest) · [Open Folio Web](https://teenjb.me/folio/)
+
+The app is ad hoc signed and unnotarized. macOS may block installation.
+
 ## Development
 
 On Apple Silicon, use a recent Node.js version with `node:sqlite` support. From the repository root, run
@@ -22,7 +26,9 @@ Page numbers refer to the original PDF. Fixed pages preserve appearance. Switch 
 
 The app uses PDF.js, Tesseract.js and heuristic layout rules. English and Indonesian tessdata_fast models are bundled from https://github.com/tesseract-ocr/tessdata_fast under Apache 2.0. Additional language downloads contact GitHub. Test unusual typography and complex layouts before relying on the output. Links use source page anchors. The preview approximates the reader. Temporary test files and licensed books do not belong in source control.
 
-The installer is for local testing. No public release or Apple Books device certification is implied.
+## Releases
+
+Update the package version and versioned build and test paths together. Push a matching stable version tag such as `v1.9.4` to build, test, and publish the disk image and checksum through GitHub Actions.
 
 ## Version 1.1
 
