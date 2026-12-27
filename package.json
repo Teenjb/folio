@@ -1,0 +1,41 @@
+{
+  "name": "folio",
+  "version": "1.9.3",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test.cjs epub.test.cjs trash.test.cjs headings.test.cjs rich.test.cjs markup.test.cjs",
+    "start": "electron .",
+    "build": "electron-packager . Folio --icon=assets/Folio.icns --platform=darwin --arch=arm64 --no-asar --out=dist/1.9.3 --overwrite --ignore='^/dist|^/install.log|^/smoke.cjs|^/test.cjs|test[.]cjs$'",
+    "dmg": "hdiutil create -ov -format UDZO -volname Folio -srcfolder dist/1.9.3/Folio-darwin-arm64 dist/1.9.3/Folio.dmg",
+    "editor": "esbuild editor.mjs --bundle --minify --outfile=editor.js",
+    "prebuild": "npm run editor",
+    "prestart": "npm run editor",
+    "ui": "node rich-ui.test.cjs --packaged",
+    "library": "node library.test.cjs --packaged"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@xmldom/xmldom": "^0.9.12",
+    "jszip": "^3.10.2",
+    "pdfjs-dist": "^6.5.438",
+    "prosemirror-commands": "^1.7.3",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.26.0",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.45.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}

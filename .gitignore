@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+*.pdf
+*.epub
+.DS_Store
+/editor.js
+/Library/
+*.sqlite*
+*.dmg
+.env
+.env.*
